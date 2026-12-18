@@ -1,0 +1,145 @@
+{
+  "reportType": "adopted",
+  "fiscalYear": "2026-27",
+  "boardMeetingDate": "2026-06-24",
+  "status": "example",
+  "expenditures": {
+    "generalFund": {
+      "value": 874000000,
+      "unit": "usd",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 12
+      }
+    },
+    "allFunds": {
+      "value": 1200000000,
+      "unit": "usd",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 10
+      }
+    }
+  },
+  "revenue": {
+    "generalFund": {
+      "value": 837000000,
+      "unit": "usd",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 12
+      }
+    },
+    "allFunds": {
+      "value": 1160000000,
+      "unit": "usd",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 10
+      }
+    }
+  },
+  "projectedDeficit": {
+    "value": -37000000,
+    "unit": "usd",
+    "source": {
+      "document": "Example only: not a real OUSD document",
+      "url": "https://example.com/ousd-example-report.pdf",
+      "page": 12
+    }
+  },
+  "reserve": {
+    "amount": {
+      "value": 29500000,
+      "unit": "usd",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 14
+      }
+    },
+    "percentOfExpenditures": {
+      "value": 3.4,
+      "unit": "percent",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 14
+      },
+      "computed": true,
+      "note": "Reserve amount divided by General Fund expenditures."
+    },
+    "requiredMinimum": {
+      "value": 2,
+      "unit": "percent",
+      "source": {
+        "document": "Example only: not a real OUSD document",
+        "url": "https://example.com/ousd-example-report.pdf",
+        "page": 14
+      }
+    }
+  },
+  "fiscalRiskRating": {
+    "value": "high",
+    "unit": "rating",
+    "source": {
+      "document": "Example only: not a real OUSD document",
+      "url": "https://example.com/ousd-example-report.pdf",
+      "page": 3
+    }
+  },
+  "spendingByCategory": [
+    {
+      "category": "Salaries",
+      "amount": {
+        "value": 445740000,
+        "unit": "usd",
+        "source": {
+          "document": "Example only: not a real OUSD document",
+          "url": "https://example.com/ousd-example-report.pdf",
+          "page": 18
+        }
+      }
+    },
+    {
+      "category": "Benefits",
+      "amount": {
+        "value": 218500000,
+        "unit": "usd",
+        "source": {
+          "document": "Example only: not a real OUSD document",
+          "url": "https://example.com/ousd-example-report.pdf",
+          "page": 18
+        }
+      }
+    },
+    {
+      "category": "Services",
+      "amount": {
+        "value": 183540000,
+        "unit": "usd",
+        "source": {
+          "document": "Example only: not a real OUSD document",
+          "url": "https://example.com/ousd-example-report.pdf",
+          "page": 18
+        }
+      }
+    },
+    {
+      "category": "Books and supplies",
+      "amount": {
+        "value": 26220000,
+        "unit": "usd",
+        "source": {
+          "document": "Example only: not a real OUSD document",
+          "url": "https://example.com/ousd-example-report.pdf",
+          "page": 18
+        }
+      }
+    }
+  ]
+}
