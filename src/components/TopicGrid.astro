@@ -1,0 +1,63 @@
+---
+import type { Topic } from '../data/types';
+
+interface Props {
+  topics: Topic[];
+}
+
+const { topics } = Astro.props;
+---
+
+<section class="band" id="topics" aria-labelledby="topics-title">
+  <div class="wrap">
+    <h2 id="topics-title">Explainers</h2>
+    <p class="sub">
+      One page per issue, kept up to date, with the stories behind it.
+    </p>
+    <ul>
+      {topics.map((t) => (
+        <li>
+          <a href={t.href}>
+            <b>{t.title}</b>
+            <span>{t.summary}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+  }
+  a {
+    display: block;
+    height: 100%;
+    text-decoration: none;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    min-height: 44px;
+  }
+  a:hover,
+  a:focus-visible {
+    border-color: var(--green);
+  }
+  b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  span {
+    color: var(--mute);
+    font-size: var(--text-md);
+  }
+</style>

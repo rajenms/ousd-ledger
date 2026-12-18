@@ -44,8 +44,11 @@ src/
 │   ├── budget/     budget entries
 │   ├── glossary/   glossary terms
 │   └── topics/     topic pages
-├── data/           structured data files
-└── pages/          routes
+├── data/           structured data files (types.ts, placeholder.ts)
+├── layouts/        page shells (BaseLayout: head, header, footer)
+├── lib/            formatting helpers
+├── pages/          routes
+└── styles/         global.css with design tokens
 ```
 
 ## CI

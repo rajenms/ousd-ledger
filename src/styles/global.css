@@ -1,0 +1,120 @@
+/*
+ * Design tokens and base styles, taken from the approved
+ * "Oakland schools ledger" mockup. Components use these variables;
+ * nothing below should need a raw color or size.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Color */
+  --bg: light-dark(#ffffff, #07130d);
+  --ink: light-dark(#0b0b10, #eef5f1);
+  --mute: light-dark(#4a4f57, #a9b8b0);
+  --green: #00a862;
+  --band: light-dark(#00a862, #0c4a30);
+  --band-ink: #ffffff;
+  --mist: light-dark(#eafaf2, #0d2219);
+  --line: light-dark(#d9e2dd, #1f3a2d);
+  --warn: light-dark(#d4380d, #ff7a52);
+  --on-fill: #ffffff;
+
+  /* Type */
+  --font-body: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, sans-serif;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 17px;
+  --text-h3: 20px;
+  --text-h2: clamp(24px, 2.6vw, 32px);
+  --text-h1: clamp(32px, 4.6vw, 52px);
+  --text-stat: clamp(30px, 3.4vw, 42px);
+
+  /* Space */
+  --gutter: max(5vw, 16px);
+  --band-pad: clamp(28px, 4vw, 56px);
+  --col-gap: clamp(24px, 4vw, 56px);
+  --section-gap: 48px;
+  --max-width: 1240px;
+  --radius: 6px;
+  --radius-card: 8px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: var(--text-base) / 1.55 var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.num {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Full-bleed section with page gutters. */
+.band {
+  padding-block: var(--band-pad);
+  padding-inline: var(--gutter);
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Muted line under a section heading. */
+.sub {
+  color: var(--mute);
+  margin: 0 0 20px;
+  font-size: var(--text-md);
+}
+
+.note {
+  font-size: var(--text-xs);
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

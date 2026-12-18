@@ -1,0 +1,54 @@
+---
+import type { Takeaway } from '../data/types';
+
+interface Props {
+  items: Takeaway[];
+  title: string;
+}
+
+const { items, title } = Astro.props;
+---
+
+<section class="take band" aria-labelledby="takeaways-title">
+  <div class="wrap">
+    <h2 id="takeaways-title">{title}</h2>
+    <ol>
+      {items.map((t) => (
+        <li>
+          <b>{t.title}</b>
+          {t.body}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .take {
+    background: var(--mist);
+  }
+  h2 {
+    margin-bottom: 24px;
+  }
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 24px;
+  }
+  li {
+    font-size: var(--text-base);
+    color: var(--mute);
+  }
+  b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+interface Props {
+  siteName: string;
+}
+
+const { siteName } = Astro.props;
+
+const links = [
+  { href: '#money', label: 'Where the money goes' },
+  { href: '#topics', label: 'Topics' },
+  { href: '#news', label: 'News' },
+  { href: '#glossary', label: 'Glossary' },
+];
+---
+
+<nav aria-label="Main">
+  <a class="brand" href="/">
+    {siteName}
+  </a>
+  {links.map((l) => (
+    <a href={l.href}>{l.label}</a>
+  ))}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    padding: 14px var(--gutter);
+    border-bottom: 1px solid var(--line);
+  }
+  a {
+    text-decoration: none;
+    color: var(--mute);
+    font-size: var(--text-md);
+    padding: 10px 0;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--ink);
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-h3);
+    color: var(--ink);
+    margin-right: auto;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+import type { TimelineEvent } from '../data/types';
+
+interface Props {
+  events: TimelineEvent[];
+  title: string;
+  subtitle: string;
+}
+
+const { events, title, subtitle } = Astro.props;
+---
+
+<section aria-labelledby="timeline-title">
+  <h2 id="timeline-title">{title}</h2>
+  <p class="sub">{subtitle}</p>
+  <ol>
+    {events.map((e) => (
+      <li aria-current={e.current ? 'step' : undefined}>
+        <time datetime={e.datetime} class:list={{ now: e.current }}>
+          {e.when}
+        </time>
+        <span>{e.text}</span>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 480px) {
+    li {
+      grid-template-columns: 5.5em minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+  time {
+    color: var(--mute);
+    font-size: var(--text-sm);
+  }
+  .now {
+    color: var(--warn);
+    font-weight: 600;
+  }
+</style>

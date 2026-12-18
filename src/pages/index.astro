@@ -1,16 +1,61 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Headline from '../components/Headline.astro';
+import SpendingBar from '../components/SpendingBar.astro';
+import ReserveGauge from '../components/ReserveGauge.astro';
+import Timeline from '../components/Timeline.astro';
+import NewsList from '../components/NewsList.astro';
+import Takeaways from '../components/Takeaways.astro';
+import TopicGrid from '../components/TopicGrid.astro';
+import GlossaryList from '../components/GlossaryList.astro';
+import { placeholder as data } from '../data/placeholder';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <h1>Astro</h1>
-  </body>
-</html>
+<BaseLayout
+  title={data.siteName}
+  description="An independent, parent-friendly guide to the Oakland Unified School District budget: where the money goes, reserves, recent decisions and the news behind them."
+  siteName={data.siteName}
+  sources={data.sources}
+  disclaimer={data.disclaimer}
+>
+  <Headline data={data.headline} />
+
+  <section class="band" id="money" aria-label="Where the money goes">
+    <div class="wrap cols">
+      <div class="stack">
+        <SpendingBar data={data.spending} />
+        <ReserveGauge data={data.reserves} />
+        <Timeline
+          events={data.timeline}
+          title="How we got here"
+          subtitle="The past year of budget decisions."
+        />
+      </div>
+      <NewsList
+        items={data.news}
+        note="In the live site this column fills itself from each outlet's RSS feed."
+      />
+    </div>
+  </section>
+
+  <Takeaways items={data.takeaways} title="What this means for families" />
+  <TopicGrid topics={data.topics} />
+  <GlossaryList terms={data.glossary} />
+</BaseLayout>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--col-gap);
+  }
+  @media (max-width: 860px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .stack {
+    display: grid;
+    gap: var(--section-gap);
+  }
+</style>
