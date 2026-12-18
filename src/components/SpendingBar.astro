@@ -1,0 +1,93 @@
+---
+import type { SpendingMix } from '../data/types';
+import { formatCount } from '../lib/format';
+
+interface Props {
+  data: SpendingMix;
+  /** Segments narrower than this (percent) hide their dollar label. */
+  minShareForValue?: number;
+  /** Segments narrower than this (percent) hide their name. */
+  minShareForName?: number;
+}
+
+const { data, minShareForValue = 5, minShareForName = 15 } = Astro.props;
+
+const total = data.categories.reduce((sum, c) => sum + c.share, 0);
+// Shares are "of every $100", so normalise in case they don't sum to exactly 100.
+const per100 = (share: number) => Math.round((share / total) * 100);
+const peopleShare = per100(
+  data.categories
+    .filter((c) => data.peopleCategories.includes(c.name))
+    .reduce((sum, c) => sum + c.share, 0),
+);
+const ariaLabel = data.categories
+  .map((c) => `${c.name.toLowerCase()} $${per100(c.share)}`)
+  .join(', ');
+---
+
+<section aria-labelledby="spending-title">
+  <h2 id="spending-title">
+    Of every $100 in the {data.fund}, ${peopleShare} pays people
+  </h2>
+  <p class="sub">
+    {data.fund} operating spending by type, {data.fiscalYear}. About{' '}
+    {formatCount(data.positions)} full-time positions.
+  </p>
+  <div class="bar" role="img" aria-label={ariaLabel}>
+    {data.categories.map((c) => (
+      <div
+        style={{ width: `${(c.share / total) * 100}%`, background: c.color }}
+      >
+        {c.share >= minShareForValue && (
+          <span class="num">${per100(c.share)}</span>
+        )}
+        {c.share >= minShareForName && c.name}
+      </div>
+    ))}
+  </div>
+  <div class="legend">
+    {data.categories.map((c) => (
+      <p>
+        <b>
+          ${per100(c.share)} · {c.name}
+        </b>
+        {c.description}
+      </p>
+    ))}
+  </div>
+</section>
+
+<style>
+  .bar {
+    display: flex;
+    height: 96px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .bar div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    color: var(--on-fill);
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    overflow: hidden;
+  }
+  .bar .num {
+    font-size: 28px;
+  }
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 12px 24px;
+    margin-top: 16px;
+    font-size: var(--text-md);
+  }
+  .legend p {
+    margin: 0;
+  }
+  .legend b {
+    display: block;
+  }
+</style>

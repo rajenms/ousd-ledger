@@ -1,0 +1,106 @@
+---
+import type { Headline } from '../data/types';
+import { formatDate, formatMoney } from '../lib/format';
+
+interface Props {
+  data: Headline;
+}
+
+const { data } = Astro.props;
+
+const display = (f: Headline['figures'][number]) =>
+  f.value.kind === 'money' ? formatMoney(f.value.amount) : f.value.text;
+---
+
+<header class="hero band">
+  <div class="wrap">
+    <p class="asof">
+      Updated{' '}
+      <time datetime={data.updatedOn}>{formatDate(data.updatedOn)}</time> ·{' '}
+      {data.basis}
+    </p>
+    <h1>{data.title}</h1>
+    <p class="summary">{data.summary}</p>
+    <dl class="figs">
+      {data.figures.map((f) => (
+        <div>
+          <dt>{f.label}</dt>
+          <dd class="num">{display(f)}</dd>
+          <dd class="fig-note">
+            {f.sourceId ? (
+              <a href={`#source-${f.sourceId}`}>{f.note}</a>
+            ) : (
+              f.note
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</header>
+
+<style>
+  .hero {
+    background: var(--band);
+    color: var(--band-ink);
+  }
+  .asof {
+    font-size: var(--text-sm);
+    opacity: 0.85;
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.05;
+    margin: 0 0 14px;
+    max-width: 22ch;
+  }
+  .summary {
+    margin: 0;
+    max-width: 62ch;
+    font-size: var(--text-lg);
+    opacity: 0.92;
+  }
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    border-top: 1px solid rgb(255 255 255 / 0.35);
+    margin: 32px 0 0;
+  }
+  .figs div {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 4px 0;
+  }
+  /* Label reads first for screen readers, number shows first on screen. */
+  dt {
+    order: 2;
+    font-size: var(--text-sm);
+    margin-top: 6px;
+    opacity: 0.9;
+  }
+  dd {
+    margin: 0;
+  }
+  .num {
+    order: 1;
+    font-size: var(--text-stat);
+    line-height: 1;
+  }
+  .fig-note {
+    order: 3;
+    font-size: var(--text-xs);
+    opacity: 0.75;
+    margin-top: 4px;
+  }
+  .fig-note a {
+    text-decoration: none;
+  }
+  .fig-note a:hover,
+  .fig-note a:focus-visible {
+    text-decoration: underline;
+  }
+  a:focus-visible {
+    outline-color: var(--band-ink);
+  }
+</style>

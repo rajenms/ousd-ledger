@@ -1,0 +1,99 @@
+---
+import type { Reserves } from '../data/types';
+import { formatMoney, formatPercent } from '../lib/format';
+
+interface Props {
+  data: Reserves;
+}
+
+const { data } = Astro.props;
+
+const pct = (amount: number) =>
+  `${Math.min(100, (amount / data.scaleMax) * 100)}%`;
+
+const floors = data.floors.map((f) => {
+  const amount = data.generalFundSpending * f.rate;
+  return {
+    ...f,
+    amount,
+    text: `${formatPercent(f.rate)} ${f.label} ${formatMoney(amount)}`,
+  };
+});
+
+const ariaLabel = `Reserve ${data.amountLabel} (${formatMoney(data.amount)}) on a scale to ${formatMoney(data.scaleMax)}. ${floors
+  .map((f) => f.text)
+  .join('. ')}.`;
+---
+
+<section aria-labelledby="reserve-title">
+  <h2 id="reserve-title">{data.title}</h2>
+  <p class="sub">
+    Unrestricted reserve this spring, against the share of General Fund spending
+    the state and the board require.
+  </p>
+  <div class="meter" role="img" aria-label={ariaLabel}>
+    <div class="fill" style={{ width: pct(data.amount) }}></div>
+    <span class="val">{data.amountLabel}</span>
+    {floors.map((f) => (
+      <div class="mk" style={{ left: pct(f.amount) }}>
+        <span class={f.labelPosition}>{f.text}</span>
+      </div>
+    ))}
+  </div>
+  <p class="note">{data.note}</p>
+</section>
+
+<style>
+  .meter {
+    position: relative;
+    height: 40px;
+    background: var(--mist);
+    border-radius: var(--radius);
+    margin: 44px 0 36px;
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--green);
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .val {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 12px;
+    font-weight: 600;
+    font-size: var(--text-md);
+    color: var(--on-fill);
+  }
+  /* On phones the floor markers cross the bar label, so drop it below. */
+  @media (max-width: 480px) {
+    .val {
+      top: auto;
+      bottom: -28px;
+      left: 0;
+      transform: none;
+      font-size: var(--text-xs);
+      color: var(--ink);
+    }
+  }
+  .mk {
+    position: absolute;
+    top: -30px;
+    bottom: -30px;
+    border-left: 2px dashed var(--warn);
+  }
+  .mk span {
+    position: absolute;
+    left: 6px;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    color: var(--warn);
+  }
+  .mk .top {
+    top: 0;
+  }
+  .mk .bottom {
+    bottom: 0;
+  }
+</style>

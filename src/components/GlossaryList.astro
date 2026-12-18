@@ -1,0 +1,46 @@
+---
+import type { GlossaryTerm } from '../data/types';
+
+interface Props {
+  terms: GlossaryTerm[];
+}
+
+const { terms } = Astro.props;
+---
+
+<section class="band glossary" id="glossary" aria-labelledby="glossary-title">
+  <div class="wrap">
+    <h2 id="glossary-title">Words you'll see</h2>
+    <dl>
+      {terms.map((g) => (
+        <div>
+          <dt>{g.term}</dt>
+          <dd>{g.definition}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .glossary {
+    background: var(--mist);
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 16px 32px;
+    margin: 0;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 2px 0 0;
+    color: var(--mute);
+    font-size: var(--text-md);
+  }
+</style>
